@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Monitor</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: rgb(0, 0, 255);
+      color: white;
+      font-family: monospace;
+      overflow: hidden;
+    }
+
+    .wrap {
+      box-sizing: border-box;
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+    }
+
+    h1, h2, p {
+      margin: 0 0 12px 0;
+      font-weight: 400;
+    }
+
+    #log {
+      white-space: pre-wrap;
+      line-height: 1.5;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    .bar {
+      width: 100%;
+      max-width: 520px;
+      height: 22px;
+      border: 1px solid rgba(255,255,255,0.8);
+      margin-top: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: rgba(255,255,255,0.9);
+      transition: width 0.2s linear;
+    }
+
+    #percent {
+      margin-top: 8px;
+      font-size: 20px;
+    }
+
+    #final {
+      display: none;
+      margin-top: 40px;
+      font-size: 52px;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>System Access Terminal</h1>
+    <p>Initializing...</p>
+
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div id="percent">0%</div>
+
+    <div id="log"></div>
+    <div id="final">YOU ARE HACKED</div>
+  </div>
+
+  <script>
+    const log = document.getElementById("log");
+    const fill = document.getElementById("fill");
+    const percent = document.getElementById("percent");
+    const final = document.getElementById("final");
+
+    const lines = [
+      "Scanning open ports...",
+      "Bypassing firewall rules...",
+      "Checking kernel integrity...",
+      "Locating active sessions...",
+      "Reading protected memory...",
+      "Decrypting secure files...",
+      "Mapping device routes...",
+      "Authenticating remote process...",
+      "Injecting trace routine...",
+      "Collecting system fingerprints...",
+      "Analyzing network packets...",
+      "Compiling access profile...",
+      "Resolving hidden endpoints...",
+      "Syncing mirrored cache...",
+      "Stabilizing shell access...",
+      "Preparing final payload..."
+    ];
+
+    let i = 0;
+    let p = 0;
+
+    function addLine() {
+      if (i < lines.length) {
+        const code = Math.random().toString(36).slice(2, 10).toUpperCase();
+        log.textContent += `> ${lines[i]} [${code}]\n`;
+        i++;
+        p = Math.min(100, p + 100 / lines.length);
+        fill.style.width = p + "%";
+        percent.textContent = Math.round(p) + "%";
+        setTimeout(addLine, 500);
+      } else {
+        p = 100;
+        fill.style.width = "100%";
+        percent.textContent = "100%";
+        setTimeout(() => {
+          log.style.display = "none";
+          fill.parentElement.style.display = "none";
+          percent.style.display = "none";
+          final.style.display = "block";
+        }, 700);
+      }
+    }
+
+    addLine();
+  </script>
+</body>
+</html>
